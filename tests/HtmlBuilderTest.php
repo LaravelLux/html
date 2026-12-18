@@ -251,4 +251,13 @@ class HtmlBuilderTest extends PHPUnit\Framework\TestCase
 
         $this->assertSame('<img src="https://example.com/picture.png?title=&quot; onclick=&quot;alert(1)&amp;size=large">', (string) $result);
     }
+
+    public function testZeroAttributeValuesAreKeptAndEmptyOnesStripped()
+    {
+        $this->assertEquals(' tabindex="0"', $this->htmlBuilder->attributes(['tabindex' => 0]));
+        $this->assertEquals(' min="0"', $this->htmlBuilder->attributes(['min' => '0']));
+        $this->assertEquals('', $this->htmlBuilder->attributes(['value' => false], 'text'));
+        $this->assertEquals('', $this->htmlBuilder->attributes(['data-foo' => []]));
+        $this->assertEquals('', $this->htmlBuilder->attributes(['data-foo' => null, 'data-bar' => '']));
+    }
 }
