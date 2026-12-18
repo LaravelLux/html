@@ -4,7 +4,6 @@
     "license": "MIT",
     "homepage": "https://website.com.se",
     "support": {
-        "issues": "https://github.com/laravellux/html/issues",
         "source": "https://github.com/laravellux/html"
     },
     "authors": [
@@ -32,7 +31,7 @@
     "require-dev": {
         "illuminate/database": "^9.0|^10.0|^11.0|^12.0|^13.0",
         "mockery/mockery": "~1.6.2",
-        "phpunit/phpunit": "^9.6|^10.5|^11.0|^12.0"
+        "phpunit/phpunit": "^9.6|^10.5|^11.0|^12.0|^13.0"
     },
     "autoload": {
         "psr-4": {
@@ -43,9 +42,6 @@
         ]
     },
     "extra": {
-        "branch-alias": {
-            "dev-master": "6.x-dev"
-        },
         "laravel": {
             "providers": [
                 "LaravelLux\\Html\\HtmlServiceProvider"
